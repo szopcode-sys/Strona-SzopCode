@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!--
+  SzopCode - strona wizytówkowa, wersja 15 (WERSJA PRÓBNA). Jeden plik HTML + CSS + mały skrypt, bez bibliotek, czcionek z chmury i śledzenia.
+  Grafiki obok: szopcode_logo.webp, szopcode_szop_biurko.webp, szopcode_szop_realizacje.webp, szopcode_favicon.png, szopcode_apple_touch.png, szopcode_og_v2.jpg.
+
+  PRZED PUBLIKACJĄ:
+  1. Wpisz KONTAKT_TELEFON w skrypcie na dole (puste = brak przycisku telefonu). E-mail szopcode@gmail.com jest wpisany w sekcji Kontakt, w stopce i w KONTAKT_EMAIL.
+  2. Realizacja „Lokalna pracownia cukiernicza”: potrzebna zgoda klienta na opis.
+  3. Dodaj dane firmy (jeśli prowadzisz działalność) i politykę prywatności.
+  4. Usuń pasek .proba, dopisek „Wersja próbna” w stopce i <meta name="robots">.
+  5. Ustaw pełny adres w og:image (np. https://TWOJA-DOMENA/szopcode_og_v2.jpg).
+-->
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SzopCode - strony-wizytówki i kalkulatory dla lokalnych firm</title>
+  <meta name="description" content="Strony-wizytówki i kalkulatory na miarę dla rzemieślników i małych firm. Działają na telefonie i laptopie.">
+  <meta name="robots" content="noindex, nofollow"><!-- wersja próbna: USUŃ przy publikacji -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="SzopCode">
+  <meta property="og:title" content="SzopCode - strony-wizytówki i kalkulatory dla lokalnych firm">
+  <meta property="og:description" content="Dla rzemieślników i małych firm. Strony-wizytówki i narzędzia na miarę.">
+  <meta property="og:image" content="szopcode_og_v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="icon" type="image/png" href="szopcode_favicon.png">
+  <link rel="apple-touch-icon" href="szopcode_apple_touch.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f19; --panel: #111827; --linia: #1e293b; --ramka: #334155;
+      --tekst: #f1f5f9; --szary: #a3b1c6; --cyjan: #00d2ff; --pomarancz: #ff9800;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--tekst); line-height: 1.6; overflow-wrap: break-word; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--cyjan); }
+    ul { list-style: none; }
+    :focus-visible { outline: 3px solid var(--pomarancz); outline-offset: 3px; }
+    .kontener { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .pomin { position: absolute; left: 12px; top: -80px; z-index: 20; background: var(--pomarancz); color: #1a1208; padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+    .pomin:focus { top: 12px; }
+    .proba { background: #3a2a0b; color: #ffd9a1; text-align: center; font-size: .85rem; padding: 6px 16px; }
+
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11, 15, 25, .94); border-bottom: 1px solid var(--linia); }
+    header .kontener { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-znak, .logo-nazwa { display: block; background: url("szopcode_logo.webp") no-repeat; }
+    .logo-znak { width: 50px; height: 56px; background-size: 142px 59px; background-position: -1px -1px; }
+    .logo-nazwa { width: 147px; height: 34px; background-size: 235px 97.5px; background-position: -86px -31px; }
+    .logo-podtytul { display: block; margin-top: 3px; color: #fff; font-size: .75rem; line-height: 1.2; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+    nav ul { display: flex; align-items: center; gap: 20px; }
+    nav a { color: var(--szary); font-weight: 600; text-decoration: none; }
+    nav a:hover { color: var(--tekst); }
+
+    .przycisk { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--ramka); border-radius: 10px; background: transparent; color: var(--tekst); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .przycisk:hover { border-color: var(--cyjan); }
+    .przycisk.glowny, nav a.przycisk { background: var(--pomarancz); border-color: var(--pomarancz); color: #1a1208; }
+    .przycisk:disabled { opacity: .5; cursor: not-allowed; }
+
+    section { padding: 64px 0; border-bottom: 1px solid var(--linia); }
+    h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.15; letter-spacing: -.02em; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.2; margin-bottom: 24px; }
+    h3, h4 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+    h3.grupa { font-size: 1.35rem; }
+    .cyjan { color: var(--cyjan); }
+    .pomarancz { color: var(--pomarancz); }
+    .etykieta { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cyjan); margin-bottom: 10px; }
+    .dwie { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .dwie.gora-rowno { align-items: stretch; }
+
+    .hero { background: radial-gradient(ellipse at 75% 20%, rgba(0, 210, 255, .13), transparent 60%); }
+    .przyciski { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero .przyciski { margin-top: 28px; }
+
+    .karta { background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 26px 22px; display: flex; flex-direction: column; align-items: flex-start; }
+    .karta.f1 { border-top: 3px solid var(--cyjan); }
+    .karta.f2 { border-top: 3px solid var(--pomarancz); }
+    .karta p { color: var(--szary); }
+    .karta ul { margin: 16px 0 22px; }
+    .karta li { padding: 4px 0 4px 24px; position: relative; }
+    .karta li::before { content: "\2713"; position: absolute; left: 0; color: var(--pomarancz); font-weight: 800; }
+    .karta .przycisk { margin-top: auto; }
+
+    .studium { background: var(--panel); border: 1px solid rgba(255, 152, 0, .5); border-radius: 14px; padding: 28px 24px; }
+    .studium dl { display: grid; gap: 18px; margin-top: 20px; }
+    .studium dt { font-weight: 800; color: var(--cyjan); margin-bottom: 6px; }
+    .studium dd { color: var(--szary); }
+
+    .grupa { margin-bottom: 16px; }
+    .cennik-grupa + .cennik-grupa { margin-top: 36px; }
+    .cena { font-size: 1.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 10px; white-space: nowrap; }
+    .karta p.cena { color: var(--tekst); }
+    .realizacja img { width: min(440px, 100%); margin: 0 auto; }
+    .uwaga { color: var(--szary); font-size: .9rem; margin-top: 18px; }
+
+    .kontakt { align-items: start; }
+    .kontakt p { color: var(--szary); margin-bottom: 18px; }
+    form { background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 24px 22px; }
+    label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 14px; }
+    input, select, textarea { display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; color: var(--tekst); background: var(--bg); border: 1px solid var(--ramka); border-radius: 10px; padding: 11px 13px; }
+    textarea { min-height: 120px; resize: vertical; }
+    #wynik { margin: 14px 0 0; color: #ffd9a1; }
+
+    footer { padding: 32px 0 40px; color: var(--szary); font-size: .9rem; }
+    footer a { display: inline-block; padding: 10px 0; color: var(--cyjan); }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 700px) {
+      section { padding: 48px 0; }
+      .dwie { grid-template-columns: 1fr; }
+      nav li:not(:last-child) { display: none; }
+      .przyciski .przycisk { width: 100%; }
+      .hero img { width: min(340px, 100%); margin: 0 auto; }
+      header .kontener { padding-left: 14px; padding-right: 14px; gap: 10px; }
+      nav a.przycisk { padding: 10px 14px; }
+    }
+    @media (max-width: 359px) {
+      .logo-znak { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="pomin" href="#tresc">Przejdź do treści</a>
+  <div class="proba" role="note">Wersja próbna - strona jest w przygotowaniu.</div>
+
+  <header>
+    <div class="kontener">
+      <a class="logo" href="#start" aria-label="SzopCode, Software &amp; IT Services - strona główna">
+        <span class="logo-znak" aria-hidden="true"></span>
+        <span aria-hidden="true"><span class="logo-nazwa"></span><span class="logo-podtytul">SOFTWARE &amp; IT SERVICES</span></span>
+      </a>
+      <nav aria-label="Menu główne">
+        <ul>
+          <li><a href="#oferta">Oferta</a></li>
+          <li><a href="#cennik">Cennik</a></li>
+          <li><a href="#realizacje">Realizacje</a></li>
+          <li><a class="przycisk" href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <section class="hero" id="start">
+      <div class="kontener dwie">
+        <div>
+          <span class="etykieta">Dla rzemieślników i małych firm</span>
+          <h1>Strona, która <span class="cyjan">przyprowadza klientów</span> i narzędzie, które <span class="pomarancz">zaoszczędzi Twój czas</span></h1>
+          <div class="przyciski">
+            <a class="przycisk glowny" href="#kontakt">Napisz, czego potrzebujesz</a>
+            <a class="przycisk" href="#realizacje">Zobacz przykład</a>
+          </div>
+        </div>
+        <img src="szopcode_szop_biurko.webp" width="1076" height="770" fetchpriority="high" alt="Maskotka SzopCode: szop programista przy biurku z laptopem">
+      </div>
+    </section>
+
+    <section id="oferta">
+      <div class="kontener">
+        <h2>Oferta</h2>
+        <div class="dwie gora-rowno">
+          <article class="karta f1">
+            <h3>Strony internetowe</h3>
+            <p>Hydraulik, fryzjer, warsztat, cukiernia. Strona, na której klient od razu znajdzie to, czego szuka.</p>
+            <ul>
+              <li>Przycisk „kliknij i zadzwoń”</li>
+              <li>Mapa dojazdu</li>
+              <li>Czytelny opis oferty</li>
+            </ul>
+            <a class="przycisk" href="#kontakt" data-wybor="wizytowka">Chcę taką stronę</a>
+          </article>
+          <article class="karta f2">
+            <h3>Programy i narzędzia ułatwiające pracę</h3>
+            <p>Wykonują powtarzalne zadania i obliczenia, dzięki czemu oszczędzasz czas.</p>
+            <ul>
+              <li>Szybsze wyceny i kalkulacje</li>
+              <li>Mniej ręcznego przepisywania i liczenia</li>
+              <li>Dopasowane do tego, jak pracujesz</li>
+              <li>Skrypty na komputer albo narzędzia w przeglądarce</li>
+            </ul>
+            <a class="przycisk" href="#kontakt" data-wybor="narzedzie">Chcę takie narzędzie</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cennik">
+      <div class="kontener">
+        <h2>Cennik</h2>
+        <div class="cennik-grupa">
+          <h3 class="grupa">Strony internetowe</h3>
+          <div class="dwie gora-rowno">
+            <div class="karta f1">
+              <h4>Prosta strona-wizytówka</h4>
+              <p class="cena">1200–1800&nbsp;zł</p>
+              <p>Wszystko na jednej, przejrzystej stronie: czym się zajmujesz, zdjęcia prac lub lokalu, godziny otwarcia, mapa dojazdu i przycisk do dzwonienia z telefonu.</p>
+            </div>
+            <div class="karta f1">
+              <h4>Większa strona firmowa</h4>
+              <p class="cena">2000–3500&nbsp;zł</p>
+              <p>Gdy masz więcej treści i potrzebujesz osobnych zakładek, np. O firmie, Oferta, Cennik, Galeria, Kontakt. Szybka i lekka, bez zbędnych dodatków.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cennik-grupa">
+          <h3 class="grupa">Programy i narzędzia</h3>
+          <div class="dwie gora-rowno">
+            <div class="karta f2">
+              <h4>Prosty skrypt</h4>
+              <p class="cena">800–1200&nbsp;zł</p>
+              <p>Mały program do powtarzalnej pracy przy komputerze: porządkowanie tabel w Excelu lub CSV, przeliczanie cen, wyciąganie danych z plików.</p>
+            </div>
+            <div class="karta f2">
+              <h4>Narzędzie w przeglądarce</h4>
+              <p class="cena">1500–3000&nbsp;zł</p>
+              <p>Zrobione pod Twoje wyliczenia, działa na komputerze i telefonie, np. kalkulator kosztów, formularz szybkiej wyceny albo zestawienie zamówień.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="realizacje">
+      <div class="kontener">
+        <h2>Realizacje</h2>
+        <div class="dwie realizacja">
+          <article class="studium">
+            <h3>Lokalna pracownia cukiernicza</h3>
+            <p class="pomarancz">Kalkulator wyceny tortów i menedżer zamówień</p>
+            <dl>
+              <div><dt>Problem</dt><dd>Ręczne liczenie w zeszycie i na kalkulatorze, trudne przeliczanie na inne formy.</dd></div>
+              <div><dt>Rozwiązanie</dt><dd>Lekka aplikacja w telefonie (PWA, instaluje się jak zwykła aplikacja): automatyczna lista zakupów i kalkulator marży.</dd></div>
+            </dl>
+          </article>
+          <img src="szopcode_szop_realizacje.webp" width="860" height="571" loading="lazy" alt="Szop programista pokazuje na laptopie gotowe narzędzie">
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="kontener dwie kontakt">
+        <div>
+          <span class="etykieta">Kontakt</span>
+          <h2>Opisz swój pomysł</h2>
+          <p>Wystarczy kilka zdań. Nie musisz znać technicznych nazw.</p>
+          <p class="uwaga">Przy pisaniu kodu korzystam z narzędzi AI; każdy plik sprawdzam i odpowiadam za niego osobiście.</p>
+          <div class="przyciski">
+            <a class="przycisk glowny" id="telefon" hidden>Zadzwoń</a>
+            <a class="przycisk" id="mail" href="mailto:szopcode@gmail.com">szopcode@gmail.com</a>
+          </div>
+        </div>
+        <form id="formularz">
+          <label>Imię lub nazwa firmy
+            <input name="imie" autocomplete="name" required>
+          </label>
+          <label>Telefon lub e-mail do odpowiedzi
+            <input name="odpowiedz" required>
+          </label>
+          <label>Potrzebuję
+            <select name="rodzaj" id="rodzaj" required>
+              <option value="">Wybierz…</option>
+              <option value="wizytowka">Strony internetowej</option>
+              <option value="narzedzie">Programu lub narzędzia</option>
+              <option value="inne">Innego pomysłu</option>
+            </select>
+          </label>
+          <label>Kilka słów o tym, czego potrzebujesz
+            <textarea name="opis" required></textarea>
+          </label>
+          <button class="przycisk glowny" type="submit" id="wyslij" disabled>Przygotuj wiadomość</button>
+          <p id="wynik" role="status"></p>
+          <noscript><p>Formularz wymaga włączonego JavaScriptu.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="kontener">© 2026 SzopCode. Strona bez śledzenia i zewnętrznych skryptów. Wersja próbna.<br>Kontakt: <a href="mailto:szopcode@gmail.com">szopcode@gmail.com</a></div>
+  </footer>
+
+  <script>
+    // Uzupełnij przed publikacją. Telefon w formacie "+48 000 000 000".
+    var KONTAKT_EMAIL = "szopcode@gmail.com";
+    var KONTAKT_TELEFON = "";
+
+    (function () {
+      var form = document.getElementById("formularz"), wynik = document.getElementById("wynik"), rodzaj = document.getElementById("rodzaj");
+
+      function pokazLink(id, adres, tekst) {
+        var a = document.getElementById(id);
+        a.href = adres; a.textContent = tekst; a.hidden = false;
+      }
+      if (KONTAKT_TELEFON) pokazLink("telefon", "tel:" + KONTAKT_TELEFON.replace(/[^\d+]/g, ""), "Zadzwoń: " + KONTAKT_TELEFON);
+
+      document.querySelectorAll("a[data-wybor]").forEach(function (a) {
+        a.addEventListener("click", function () { rodzaj.value = a.dataset.wybor; });
+      });
+
+      document.getElementById("wyslij").disabled = false;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!KONTAKT_EMAIL) {
+          wynik.textContent = "Wersja próbna: nie ma jeszcze adresu odbiorcy. Nic nie zostało wysłane.";
+          return;
+        }
+        var d = new FormData(form), nazwaRodzaju = rodzaj.options[rodzaj.selectedIndex].text;
+        var tresc = "Imię / firma: " + d.get("imie") + "\nKontakt: " + d.get("odpowiedz") + "\nPotrzebuję: " + nazwaRodzaju + "\n\n" + d.get("opis");
+        location.href = "mailto:" + KONTAKT_EMAIL + "?subject=" + encodeURIComponent("Zapytanie: " + nazwaRodzaju) + "&body=" + encodeURIComponent(tresc);
+        wynik.textContent = "Otwieram program pocztowy. Wiadomość dotrze dopiero, gdy ją wyślesz.";
+      });
+    })();
+  </script>
+</body>
+</html>
