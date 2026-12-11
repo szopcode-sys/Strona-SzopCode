@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
-  SzopCode - strona wizytówkowa, wersja 15 (WERSJA PRÓBNA). Jeden plik HTML + CSS + mały skrypt, bez bibliotek, czcionek z chmury i śledzenia.
-  Grafiki obok: szopcode_logo.webp, szopcode_szop_biurko.webp, szopcode_szop_realizacje.webp, szopcode_favicon.png, szopcode_apple_touch.png, szopcode_og_v2.jpg.
+  SzopCode - strona wizytówkowa, wersja 14 (WERSJA PRÓBNA). Jeden plik HTML + CSS + mały skrypt, bez bibliotek, czcionek z chmury i śledzenia.
+  Grafiki obok: szopcode_logo.webp, szopcode_szop_biurko.webp, szopcode_szop_realizacje.webp, szopcode_favicon.png, szopcode_apple_touch.png, szopcode_og.jpg.
 
   PRZED PUBLIKACJĄ:
-  1. Wpisz KONTAKT_TELEFON w skrypcie na dole (puste = brak przycisku telefonu). E-mail szopcode@gmail.com jest wpisany w sekcji Kontakt, w stopce i w KONTAKT_EMAIL.
+  1. Wpisz KONTAKT_EMAIL i KONTAKT_TELEFON w skrypcie na dole (puste = strona mówi wprost, że kontaktu jeszcze nie ma).
   2. Realizacja „Lokalna pracownia cukiernicza”: potrzebna zgoda klienta na opis.
   3. Dodaj dane firmy (jeśli prowadzisz działalność) i politykę prywatności.
   4. Usuń pasek .proba, dopisek „Wersja próbna” w stopce i <meta name="robots">.
-  5. Ustaw pełny adres w og:image (np. https://TWOJA-DOMENA/szopcode_og_v2.jpg).
+  5. Ustaw pełny adres w og:image (np. https://TWOJA-DOMENA/szopcode_og.jpg).
 -->
 <html lang="pl">
 <head>
@@ -22,7 +22,7 @@
   <meta property="og:site_name" content="SzopCode">
   <meta property="og:title" content="SzopCode - strony-wizytówki i kalkulatory dla lokalnych firm">
   <meta property="og:description" content="Dla rzemieślników i małych firm. Strony-wizytówki i narzędzia na miarę.">
-  <meta property="og:image" content="szopcode_og_v2.jpg">
+  <meta property="og:image" content="szopcode_og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -101,6 +101,11 @@
 
     .kontakt { align-items: start; }
     .kontakt p { color: var(--szary); margin-bottom: 18px; }
+    .bezposredni { background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
+    .bezposredni p { margin-bottom: 10px; }
+    .bezposredni p:last-child { margin-bottom: 0; }
+    .bezposredni-tytul { color: var(--tekst); font-weight: 800; }
+    .bezposredni-etykieta { font-weight: 700; color: var(--tekst); }
     form { background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 24px 22px; }
     label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 14px; }
     input, select, textarea { display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; color: var(--tekst); background: var(--bg); border: 1px solid var(--ramka); border-radius: 10px; padding: 11px 13px; }
@@ -108,7 +113,6 @@
     #wynik { margin: 14px 0 0; color: #ffd9a1; }
 
     footer { padding: 32px 0 40px; color: var(--szary); font-size: .9rem; }
-    footer a { display: inline-block; padding: 10px 0; color: var(--cyjan); }
     [hidden] { display: none !important; }
 
     @media (max-width: 700px) {
@@ -251,9 +255,10 @@
           <h2>Opisz swój pomysł</h2>
           <p>Wystarczy kilka zdań. Nie musisz znać technicznych nazw.</p>
           <p class="uwaga">Przy pisaniu kodu korzystam z narzędzi AI; każdy plik sprawdzam i odpowiadam za niego osobiście.</p>
-          <div class="przyciski">
-            <a class="przycisk glowny" id="telefon" hidden>Zadzwoń</a>
-            <a class="przycisk" id="mail" href="mailto:szopcode@gmail.com">szopcode@gmail.com</a>
+          <div class="bezposredni">
+            <p class="bezposredni-tytul">Bezpośredni kontakt</p>
+            <p><a class="przycisk glowny" id="mail" href="mailto:szopcode@gmail.com">✉ szopcode@gmail.com</a></p>
+            <p id="telefonBlok"><span class="bezposredni-etykieta">☎ Telefon:</span> <a class="przycisk" id="telefon" hidden>Zadzwoń</a><span id="telefonWkrotce">kontakt telefoniczny wkrótce dostępny (numer pojawi się tutaj)</span></p>
           </div>
         </div>
         <form id="formularz">
@@ -283,7 +288,7 @@
   </main>
 
   <footer>
-    <div class="kontener">© 2026 SzopCode. Strona bez śledzenia i zewnętrznych skryptów. Wersja próbna.<br>Kontakt: <a href="mailto:szopcode@gmail.com">szopcode@gmail.com</a></div>
+    <div class="kontener">© 2026 SzopCode. Strona bez śledzenia i zewnętrznych skryptów. Wersja próbna.</div>
   </footer>
 
   <script>
@@ -297,8 +302,10 @@
       function pokazLink(id, adres, tekst) {
         var a = document.getElementById(id);
         a.href = adres; a.textContent = tekst; a.hidden = false;
+        if (id === "telefon") document.getElementById("telefonWkrotce").hidden = true;
       }
       if (KONTAKT_TELEFON) pokazLink("telefon", "tel:" + KONTAKT_TELEFON.replace(/[^\d+]/g, ""), "Zadzwoń: " + KONTAKT_TELEFON);
+      if (KONTAKT_EMAIL) pokazLink("mail", "mailto:" + KONTAKT_EMAIL, KONTAKT_EMAIL);
 
       document.querySelectorAll("a[data-wybor]").forEach(function (a) {
         a.addEventListener("click", function () { rodzaj.value = a.dataset.wybor; });
