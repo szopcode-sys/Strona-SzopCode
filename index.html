@@ -1,31 +1,38 @@
 <!DOCTYPE html>
 <!--
-  SzopCode - strona wizytówkowa, wersja 14 (WERSJA PRÓBNA). Jeden plik HTML + CSS + mały skrypt, bez bibliotek, czcionek z chmury i śledzenia.
-  Grafiki obok: szopcode_logo.webp, szopcode_szop_biurko.webp, szopcode_szop_realizacje.webp, szopcode_favicon.png, szopcode_apple_touch.png, szopcode_og.jpg.
+  SzopCode - strona wizytówkowa, wersja 24 (v24: Realizacje bez grafiki szopa; karta: opis po lewej, po prawej telefony - od lewej lista zamówień, potem kalkulator wyceny; na wąskim ekranie jedna kolumna). Jeden plik HTML + CSS + mały skrypt, bez bibliotek, czcionek z chmury i śledzenia.
+  Grafiki obok: szopcode_logo.webp, szopcode_szop_biurko.webp, szopcode_favicon.png, szopcode_apple_touch.png, szopcode_og_v2.jpg, realizacja_cukiernia1_v2.webp, realizacja_cukiernia2_v2.webp.
 
   PRZED PUBLIKACJĄ:
-  1. Wpisz KONTAKT_EMAIL i KONTAKT_TELEFON w skrypcie na dole (puste = strona mówi wprost, że kontaktu jeszcze nie ma).
+  1. E-mail szopcode@gmail.com jest wpisany w sekcji Kontakt, w stopce i w KONTAKT_EMAIL. Strona nie podaje numeru telefonu (usunięty w v19).
+     v20: pod formularzem klauzula informacyjna RODO; rozszerzone metatagi Open Graph / Twitter.
+     v22: ramka telefonu dopasowuje się do proporcji zrzutu (nic nie jest ucięte).
+     v21: w Realizacjach dwa zrzuty ekranu aplikacji cukierniczej (dane demo) w ramce telefonu zrobionej w CSS.
   2. Realizacja „Lokalna pracownia cukiernicza”: potrzebna zgoda klienta na opis.
-  3. Dodaj dane firmy (jeśli prowadzisz działalność) i politykę prywatności.
-  4. Usuń pasek .proba, dopisek „Wersja próbna” w stopce i <meta name="robots">.
-  5. Ustaw pełny adres w og:image (np. https://TWOJA-DOMENA/szopcode_og.jpg).
+  3. Dodaj dane firmy (jeśli prowadzisz działalność) i politykę prywatności. Klauzulę RODO pod formularzem (administrator = SzopCode, kontakt e-mail) daj do przeczytania komuś znającemu przepisy i uzupełnij o dane firmy (nazwa, adres, NIP).
+  4. Ustaw pełny adres w og:image i twitter:image (np. https://TWOJA-DOMENA/szopcode_og_v2.jpg) oraz dodaj og:url z adresem strony; portale społecznościowe wymagają adresów bezwzględnych.
 -->
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SzopCode - strony-wizytówki i kalkulatory dla lokalnych firm</title>
-  <meta name="description" content="Strony-wizytówki i kalkulatory na miarę dla rzemieślników i małych firm. Działają na telefonie i laptopie.">
-  <meta name="robots" content="noindex, nofollow"><!-- wersja próbna: USUŃ przy publikacji -->
+  <title>SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm</title>
+  <meta name="description" content="Strony-wizytówki, skrypty i kalkulatory na miarę dla małych firm. Stała cena ustalona przed startem, płacisz raz, bez abonamentów.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="SzopCode">
-  <meta property="og:title" content="SzopCode - strony-wizytówki i kalkulatory dla lokalnych firm">
-  <meta property="og:description" content="Dla rzemieślników i małych firm. Strony-wizytówki i narzędzia na miarę.">
-  <meta property="og:image" content="szopcode_og.jpg">
+  <meta property="og:title" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
+  <meta property="og:description" content="Dla małych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
+  <meta property="og:image" content="szopcode_og_v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
+  <meta name="twitter:description" content="Dla małych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
+  <meta name="twitter:image" content="szopcode_og_v2.jpg">
+  <meta name="twitter:image:alt" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta name="theme-color" content="#0b0f19">
   <link rel="icon" type="image/png" href="szopcode_favicon.png">
   <link rel="apple-touch-icon" href="szopcode_apple_touch.png">
@@ -45,7 +52,6 @@
     .kontener { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
     .pomin { position: absolute; left: 12px; top: -80px; z-index: 20; background: var(--pomarancz); color: #1a1208; padding: 10px 16px; border-radius: 8px; font-weight: 700; }
     .pomin:focus { top: 12px; }
-    .proba { background: #3a2a0b; color: #ffd9a1; text-align: center; font-size: .85rem; padding: 6px 16px; }
 
     header { position: sticky; top: 0; z-index: 10; background: rgba(11, 15, 25, .94); border-bottom: 1px solid var(--linia); }
     header .kontener { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
@@ -67,7 +73,6 @@
     h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.15; letter-spacing: -.02em; }
     h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.2; margin-bottom: 24px; }
     h3, h4 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
-    h3.grupa { font-size: 1.35rem; }
     .cyjan { color: var(--cyjan); }
     .pomarancz { color: var(--pomarancz); }
     .etykieta { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cyjan); margin-bottom: 10px; }
@@ -92,11 +97,17 @@
     .studium dt { font-weight: 800; color: var(--cyjan); margin-bottom: 6px; }
     .studium dd { color: var(--szary); }
 
-    .grupa { margin-bottom: 16px; }
-    .cennik-grupa + .cennik-grupa { margin-top: 36px; }
+    .trzy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .zasady-ceny { color: var(--szary); margin: -12px 0 28px; max-width: 640px; }
     .cena { font-size: 1.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 10px; white-space: nowrap; }
     .karta p.cena { color: var(--tekst); }
-    .realizacja img { width: min(440px, 100%); margin: 0 auto; }
+    .karta-realizacji { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; background: var(--panel); border: 1px solid rgba(255, 152, 0, .5); border-radius: 14px; padding: 28px 24px; }
+    .karta-realizacji .studium { background: none; border: 0; padding: 0; }
+    .telefony { display: flex; justify-content: center; gap: 20px; }
+    .telefon { margin: 0; flex: 1 1 0; max-width: 240px; min-width: 0; }
+    .telefon .ekran { background: #0b0f17; border: 7px solid #1c2230; border-radius: 26px; box-shadow: 0 0 0 1px var(--linia), 0 14px 30px rgba(0, 0, 0, .45); overflow: hidden; position: relative; }
+    .telefon .ekran img { display: block; width: 100%; height: auto; aspect-ratio: 400 / 798; } /* v22: proporcje zrzutu zamiast stałej wysokości ramki - bez przycinania boków i dołu (pasek zakładek) */
+    .telefon figcaption { color: var(--szary); font-size: .85rem; text-align: center; margin-top: 10px; }
     .uwaga { color: var(--szary); font-size: .9rem; margin-top: 18px; }
 
     .kontakt { align-items: start; }
@@ -110,19 +121,28 @@
     label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 14px; }
     input, select, textarea { display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; color: var(--tekst); background: var(--bg); border: 1px solid var(--ramka); border-radius: 10px; padding: 11px 13px; }
     textarea { min-height: 120px; resize: vertical; }
+    .rodo { margin-top: 14px; color: var(--szary); font-size: .8rem; line-height: 1.5; }
+    .rodo p + p { margin-top: 6px; }
     #wynik { margin: 14px 0 0; color: #ffd9a1; }
 
     footer { padding: 32px 0 40px; color: var(--szary); font-size: .9rem; }
+    footer a { display: inline-block; padding: 10px 0; color: var(--cyjan); }
     [hidden] { display: none !important; }
 
     @media (max-width: 700px) {
       section { padding: 48px 0; }
-      .dwie { grid-template-columns: 1fr; }
+      .karta-realizacji { grid-template-columns: 1fr; padding: 22px 16px; }
+      .telefony { gap: 14px; }
+      .telefon .ekran { border-width: 5px; border-radius: 20px; }
+      .dwie, .trzy { grid-template-columns: 1fr; }
       nav li:not(:last-child) { display: none; }
       .przyciski .przycisk { width: 100%; }
       .hero img { width: min(340px, 100%); margin: 0 auto; }
       header .kontener { padding-left: 14px; padding-right: 14px; gap: 10px; }
       nav a.przycisk { padding: 10px 14px; }
+    }
+    @media (min-width: 701px) and (max-width: 900px) {
+      .trzy { grid-template-columns: 1fr; }
     }
     @media (max-width: 359px) {
       .logo-znak { display: none; }
@@ -132,7 +152,6 @@
 </head>
 <body>
   <a class="pomin" href="#tresc">Przejdź do treści</a>
-  <div class="proba" role="note">Wersja próbna - strona jest w przygotowaniu.</div>
 
   <header>
     <div class="kontener">
@@ -172,7 +191,7 @@
         <div class="dwie gora-rowno">
           <article class="karta f1">
             <h3>Strony internetowe</h3>
-            <p>Hydraulik, fryzjer, warsztat, cukiernia. Strona, na której klient od razu znajdzie to, czego szuka.</p>
+            <p>Mechanik, hydraulik, salon, cukiernia. Strona, na której klient od razu znajdzie to, czego szuka.</p>
             <ul>
               <li>Przycisk „kliknij i zadzwoń”</li>
               <li>Mapa dojazdu</li>
@@ -197,44 +216,49 @@
 
     <section id="cennik">
       <div class="kontener">
-        <h2>Cennik</h2>
-        <div class="cennik-grupa">
-          <h3 class="grupa">Strony internetowe</h3>
-          <div class="dwie gora-rowno">
-            <div class="karta f1">
-              <h4>Prosta strona-wizytówka</h4>
-              <p class="cena">1200–1800&nbsp;zł</p>
-              <p>Wszystko na jednej, przejrzystej stronie: czym się zajmujesz, zdjęcia prac lub lokalu, godziny otwarcia, mapa dojazdu i przycisk do dzwonienia z telefonu.</p>
-            </div>
-            <div class="karta f1">
-              <h4>Większa strona firmowa</h4>
-              <p class="cena">2000–3500&nbsp;zł</p>
-              <p>Gdy masz więcej treści i potrzebujesz osobnych zakładek, np. O firmie, Oferta, Cennik, Galeria, Kontakt. Szybka i lekka, bez zbędnych dodatków.</p>
-            </div>
-          </div>
+        <h2>Stała cena, przejrzyste zasady</h2>
+        <p class="zasady-ceny">Płacisz raz. Stałą kwotę za całość ustalamy przed startem, w podanych niżej widełkach. Zero ukrytych kosztów, bez abonamentów.</p>
+        <div class="trzy">
+          <article class="karta f1">
+            <h3>Strona Wizytówka One-Page</h3>
+            <p class="cena">1&nbsp;000 – 1&nbsp;500&nbsp;zł</p>
+            <p>Jedna przejrzysta strona dla lokalnej firmy: mechanika, hydraulika czy salonu.</p>
+            <ul>
+              <li>Wygodna na telefonie</li>
+              <li>Przycisk „Zadzwoń”</li>
+              <li>Godziny otwarcia i mapa</li>
+              <li>Bez abonamentów</li>
+            </ul>
+          </article>
+          <article class="karta f2">
+            <h3>Prosty Skrypt Automatyzujący</h3>
+            <p class="cena">500 – 800&nbsp;zł</p>
+            <p>Zamienia powtarzalną pracę przy komputerze w jedno uruchomienie programu.</p>
+            <ul>
+              <li>Arkusze Excel i pliki CSV</li>
+              <li>Czyszczenie baz danych</li>
+              <li>Przygotowanie etykiet</li>
+            </ul>
+          </article>
+          <article class="karta f2">
+            <h3>Kalkulator Webowy / Narzędzie na Miarę</h3>
+            <p class="cena">1&nbsp;200 – 2&nbsp;400&nbsp;zł</p>
+            <p>Prosta aplikacja w przeglądarce, dopasowana do Twoich wyliczeń.</p>
+            <ul>
+              <li>Na telefon i komputer</li>
+              <li>Szybkie liczenie kosztów i marż</li>
+              <li>100% lokalnie i bezpiecznie</li>
+            </ul>
+          </article>
         </div>
-        <div class="cennik-grupa">
-          <h3 class="grupa">Programy i narzędzia</h3>
-          <div class="dwie gora-rowno">
-            <div class="karta f2">
-              <h4>Prosty skrypt</h4>
-              <p class="cena">800–1200&nbsp;zł</p>
-              <p>Mały program do powtarzalnej pracy przy komputerze: porządkowanie tabel w Excelu lub CSV, przeliczanie cen, wyciąganie danych z plików.</p>
-            </div>
-            <div class="karta f2">
-              <h4>Narzędzie w przeglądarce</h4>
-              <p class="cena">1500–3000&nbsp;zł</p>
-              <p>Zrobione pod Twoje wyliczenia, działa na komputerze i telefonie, np. kalkulator kosztów, formularz szybkiej wyceny albo zestawienie zamówień.</p>
-            </div>
-          </div>
-        </div>
+        <p class="uwaga">Domena i hosting są płatne osobno.</p>
       </div>
     </section>
 
     <section id="realizacje">
       <div class="kontener">
         <h2>Realizacje</h2>
-        <div class="dwie realizacja">
+        <div class="karta-realizacji">
           <article class="studium">
             <h3>Lokalna pracownia cukiernicza</h3>
             <p class="pomarancz">Kalkulator wyceny tortów i menedżer zamówień</p>
@@ -243,7 +267,16 @@
               <div><dt>Rozwiązanie</dt><dd>Lekka aplikacja w telefonie (PWA, instaluje się jak zwykła aplikacja): automatyczna lista zakupów i kalkulator marży.</dd></div>
             </dl>
           </article>
-          <img src="szopcode_szop_realizacje.webp" width="860" height="571" loading="lazy" alt="Szop programista pokazuje na laptopie gotowe narzędzie">
+          <div class="telefony">
+            <figure class="telefon">
+              <div class="ekran"><img src="realizacja_cukiernia2_v2.webp" width="400" height="798" loading="lazy" alt="Zrzut ekranu aplikacji: lista zamówień z kwotami i statusami (dane demo)"></div>
+              <figcaption>Lista zamówień (dane demo)</figcaption>
+            </figure>
+            <figure class="telefon">
+              <div class="ekran"><img src="realizacja_cukiernia1_v2.webp" width="400" height="798" loading="lazy" alt="Zrzut ekranu aplikacji: kalkulator wyceny tortu z przeliczeniem składników (dane demo)"></div>
+              <figcaption>Kalkulator wyceny (dane demo)</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -258,7 +291,6 @@
           <div class="bezposredni">
             <p class="bezposredni-tytul">Bezpośredni kontakt</p>
             <p><a class="przycisk glowny" id="mail" href="mailto:szopcode@gmail.com">✉ szopcode@gmail.com</a></p>
-            <p id="telefonBlok"><span class="bezposredni-etykieta">☎ Telefon:</span> <a class="przycisk" id="telefon" hidden>Zadzwoń</a><span id="telefonWkrotce">kontakt telefoniczny wkrótce dostępny (numer pojawi się tutaj)</span></p>
           </div>
         </div>
         <form id="formularz">
@@ -281,6 +313,11 @@
           </label>
           <button class="przycisk glowny" type="submit" id="wyslij" disabled>Przygotuj wiadomość</button>
           <p id="wynik" role="status"></p>
+          <div class="rodo" id="rodo">
+            <p><strong>Informacja o przetwarzaniu danych osobowych (RODO).</strong> Administratorem Twoich danych jest SzopCode (kontakt: <a href="mailto:szopcode@gmail.com">szopcode@gmail.com</a>).</p>
+            <p>Dane z formularza (imię lub nazwa firmy, telefon lub e-mail, treść wiadomości) wykorzystam wyłącznie do odpowiedzi na Twoje zapytanie i ewentualnego przygotowania oferty. Podstawą jest art. 6 ust. 1 lit. b i f RODO (działania przed zawarciem umowy oraz prawnie uzasadniony interes, czyli obsługa zapytań). Formularz nie wysyła danych sam: otwiera Twój program pocztowy, a dane trafiają do mnie dopiero po wysłaniu przez Ciebie wiadomości.</p>
+            <p>Dane przechowuję tak długo, jak trwa obsługa zapytania, a jeśli dojdzie do współpracy, przez czas wymagany przepisami. Nie przekazuję ich innym podmiotom, poza dostawcą poczty e-mail, z której korzystam. Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, sprzeciwu oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale niezbędne do odpowiedzi.</p>
+          </div>
           <noscript><p>Formularz wymaga włączonego JavaScriptu.</p></noscript>
         </form>
       </div>
@@ -288,13 +325,11 @@
   </main>
 
   <footer>
-    <div class="kontener">© 2026 SzopCode. Strona bez śledzenia i zewnętrznych skryptów. Wersja próbna.</div>
+    <div class="kontener">© 2026 SzopCode. Strona bez śledzenia i zewnętrznych skryptów.<br>Kontakt: <a href="mailto:szopcode@gmail.com">szopcode@gmail.com</a></div>
   </footer>
 
   <script>
-    // Uzupełnij przed publikacją. Telefon w formacie "+48 000 000 000".
     var KONTAKT_EMAIL = "szopcode@gmail.com";
-    var KONTAKT_TELEFON = "";
 
     (function () {
       var form = document.getElementById("formularz"), wynik = document.getElementById("wynik"), rodzaj = document.getElementById("rodzaj");
@@ -302,9 +337,7 @@
       function pokazLink(id, adres, tekst) {
         var a = document.getElementById(id);
         a.href = adres; a.textContent = tekst; a.hidden = false;
-        if (id === "telefon") document.getElementById("telefonWkrotce").hidden = true;
       }
-      if (KONTAKT_TELEFON) pokazLink("telefon", "tel:" + KONTAKT_TELEFON.replace(/[^\d+]/g, ""), "Zadzwoń: " + KONTAKT_TELEFON);
       if (KONTAKT_EMAIL) pokazLink("mail", "mailto:" + KONTAKT_EMAIL, KONTAKT_EMAIL);
 
       document.querySelectorAll("a[data-wybor]").forEach(function (a) {
@@ -315,7 +348,7 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         if (!KONTAKT_EMAIL) {
-          wynik.textContent = "Wersja próbna: nie ma jeszcze adresu odbiorcy. Nic nie zostało wysłane.";
+          wynik.textContent = "Nie ma jeszcze adresu odbiorcy. Nic nie zostało wysłane.";
           return;
         }
         var d = new FormData(form), nazwaRodzaju = rodzaj.options[rodzaj.selectedIndex].text;
