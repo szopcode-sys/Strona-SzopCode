@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
-  SzopCode - strona wizytówkowa, wersja 25 (v25: usunięta etykieta nad nagłówkiem strony). Jeden plik HTML + CSS + mały skrypt, bez bibliotek, czcionek z chmury i śledzenia.
-  Grafiki obok: szopcode_logo.webp, szopcode_szop_biurko.webp, szopcode_favicon.png, szopcode_apple_touch.png, szopcode_og_v2.jpg, realizacja_cukiernia1_v2.webp, realizacja_cukiernia2_v2.webp.
+  SzopCode - strona wizytówkowa, wersja 31 (v31: nowa favikona i ikona Apple z nowym szopem; v30: nowy obrazek udostępniania szopcode_og_v3.jpg z pełnym adresem w og:image/twitter:image i og:url; na podstawie v29). Jeden plik HTML + CSS + mały skrypt, bez bibliotek, czcionek z chmury i śledzenia.
+  Grafiki obok: szopcode_logo_v2.webp, szopcode_szop_biurko_v2.webp, szopcode_favicon_v2.png, szopcode_apple_touch_v2.png, szopcode_og_v3.jpg, realizacja_cukiernia1_v2.webp, realizacja_cukiernia2_v2.webp.
 
   PRZED PUBLIKACJĄ:
   1. E-mail szopcode@gmail.com jest wpisany w sekcji Kontakt, w stopce i w KONTAKT_EMAIL. Strona nie podaje numeru telefonu (usunięty w v19).
@@ -10,7 +10,7 @@
      v21: w Realizacjach dwa zrzuty ekranu aplikacji cukierniczej (dane demo) w ramce telefonu zrobionej w CSS.
   2. Realizacja „Lokalna pracownia cukiernicza”: potrzebna zgoda klienta na opis.
   3. Dodaj dane firmy (jeśli prowadzisz działalność) i politykę prywatności. Klauzulę RODO pod formularzem (administrator = SzopCode, kontakt e-mail) daj do przeczytania komuś znającemu przepisy i uzupełnij o dane firmy (nazwa, adres, NIP).
-  4. Ustaw pełny adres w og:image i twitter:image (np. https://TWOJA-DOMENA/szopcode_og_v2.jpg) oraz dodaj og:url z adresem strony; portale społecznościowe wymagają adresów bezwzględnych.
+  4. og:image, twitter:image i og:url mają pełny adres https://szopcode.pl/ - przy zmianie domeny popraw je.
 -->
 <html lang="pl">
 <head>
@@ -23,7 +23,8 @@
   <meta property="og:site_name" content="SzopCode">
   <meta property="og:title" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta property="og:description" content="Dla małych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
-  <meta property="og:image" content="szopcode_og_v2.jpg">
+  <meta property="og:url" content="https://szopcode.pl/">
+  <meta property="og:image" content="https://szopcode.pl/szopcode_og_v3.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
@@ -31,11 +32,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta name="twitter:description" content="Dla małych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
-  <meta name="twitter:image" content="szopcode_og_v2.jpg">
+  <meta name="twitter:image" content="https://szopcode.pl/szopcode_og_v3.jpg">
   <meta name="twitter:image:alt" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta name="theme-color" content="#0b0f19">
-  <link rel="icon" type="image/png" href="szopcode_favicon.png">
-  <link rel="apple-touch-icon" href="szopcode_apple_touch.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="szopcode_favicon_v2.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="szopcode_apple_touch_v2.png">
   <style>
     :root {
       color-scheme: dark;
@@ -56,9 +57,9 @@
     header { position: sticky; top: 0; z-index: 10; background: rgba(11, 15, 25, .94); border-bottom: 1px solid var(--linia); }
     header .kontener { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .logo-znak, .logo-nazwa { display: block; background: url("szopcode_logo.webp") no-repeat; }
-    .logo-znak { width: 50px; height: 56px; background-size: 142px 59px; background-position: -1px -1px; }
-    .logo-nazwa { width: 147px; height: 34px; background-size: 235px 97.5px; background-position: -86px -31px; }
+    .logo-znak, .logo-nazwa { display: block; background: url("szopcode_logo_v2.webp") no-repeat; }
+    .logo-znak { width: 50px; height: 56px; background-size: 142.43px 54.89px; background-position: -.36px -.36px; }
+    .logo-nazwa { width: 147px; height: 34px; background-size: 233.75px 90.08px; background-position: -85.97px -28.56px; }
     .logo-podtytul { display: block; margin-top: 3px; color: #fff; font-size: .75rem; line-height: 1.2; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
     nav ul { display: flex; align-items: center; gap: 20px; }
     nav a { color: var(--szary); font-weight: 600; text-decoration: none; }
@@ -180,7 +181,7 @@
             <a class="przycisk" href="#realizacje">Zobacz przykład</a>
           </div>
         </div>
-        <img src="szopcode_szop_biurko.webp" width="1076" height="770" fetchpriority="high" alt="Maskotka SzopCode: szop programista przy biurku z laptopem">
+        <img src="szopcode_szop_biurko_v2.webp" width="1076" height="770" fetchpriority="high" alt="Maskotka SzopCode: szop programista przy biurku z laptopem">
       </div>
     </section>
 
