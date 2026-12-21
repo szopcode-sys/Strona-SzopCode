@@ -1,13 +1,31 @@
 <!DOCTYPE html>
 <!--
-  SzopCode - strona wizytówkowa, wersja 31 (v31: nowa favikona i ikona Apple z nowym szopem; v30: nowy obrazek udostępniania szopcode_og_v3.jpg z pełnym adresem w og:image/twitter:image i og:url; na podstawie v29). Jeden plik HTML + CSS + mały skrypt, bez bibliotek, czcionek z chmury i śledzenia.
-  Grafiki obok: szopcode_logo_v2.webp, szopcode_szop_biurko_v2.webp, szopcode_favicon_v2.png, szopcode_apple_touch_v2.png, szopcode_og_v3.jpg, realizacja_cukiernia1_v2.webp, realizacja_cukiernia2_v2.webp.
+  SzopCode - strona wizytówkowa, wersja 34
+
+  Grafiki (w tym samym folderze co strona):
+    szopcode_logo_v2.webp          logo
+    szopcode_szop_biurko_v2.webp   maskotka w sekcji głównej
+    szopcode_favicon_v2.png        favikona
+    szopcode_apple_touch_v2.png    ikona Apple
+    szopcode_og_v3.jpg             obrazek udostępniania (1200x630)
+    realizacja_cukiernia1_v2.webp  zrzut w Realizacjach
+    realizacja_cukiernia2_v2.webp  zrzut w Realizacjach
+    realizacja_cukiernia1_v3.webp  powiększenie po kliknięciu (800x1596)
+    realizacja_cukiernia2_v3.webp  powiększenie po kliknięciu (800x1596)
+
+  Historia:
+    v19: usunięty numer telefonu.
+    v20: klauzula informacyjna RODO pod formularzem; rozszerzone metatagi Open Graph / Twitter.
+    v21: w Realizacjach dwa zrzuty ekranu aplikacji cukierniczej (dane demo) w ramce telefonu z CSS.
+    v22: ramka telefonu dopasowuje się do proporcji zrzutu (nic nie jest ucięte).
+    v30: nowy obrazek udostępniania szopcode_og_v3.jpg.
+    v31: nowa favikona i ikona Apple.
+    v32: w metaopisach „lokalnych firm”.
+    v33: uporządkowany ten komentarz (treść strony bez zmian).
+    v34: powiększanie zrzutów w Realizacjach po kliknięciu (zamykanie: krzyżyk, tło, Escape).
 
   PRZED PUBLIKACJĄ:
   1. E-mail szopcode@gmail.com jest wpisany w sekcji Kontakt, w stopce i w KONTAKT_EMAIL. Strona nie podaje numeru telefonu (usunięty w v19).
-     v20: pod formularzem klauzula informacyjna RODO; rozszerzone metatagi Open Graph / Twitter.
-     v22: ramka telefonu dopasowuje się do proporcji zrzutu (nic nie jest ucięte).
-     v21: w Realizacjach dwa zrzuty ekranu aplikacji cukierniczej (dane demo) w ramce telefonu zrobionej w CSS.
   2. Realizacja „Lokalna pracownia cukiernicza”: potrzebna zgoda klienta na opis.
   3. Dodaj dane firmy (jeśli prowadzisz działalność) i politykę prywatności. Klauzulę RODO pod formularzem (administrator = SzopCode, kontakt e-mail) daj do przeczytania komuś znającemu przepisy i uzupełnij o dane firmy (nazwa, adres, NIP).
   4. og:image, twitter:image i og:url mają pełny adres https://szopcode.pl/ - przy zmianie domeny popraw je.
@@ -17,12 +35,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm</title>
-  <meta name="description" content="Strony-wizytówki, skrypty i kalkulatory na miarę dla małych firm. Stała cena ustalona przed startem, płacisz raz, bez abonamentów.">
+  <meta name="description" content="Strony-wizytówki, skrypty i kalkulatory na miarę dla lokalnych firm. Stała cena ustalona przed startem, płacisz raz, bez abonamentów.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="SzopCode">
   <meta property="og:title" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
-  <meta property="og:description" content="Dla małych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
+  <meta property="og:description" content="Dla lokalnych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
   <meta property="og:url" content="https://szopcode.pl/">
   <meta property="og:image" content="https://szopcode.pl/szopcode_og_v3.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,7 +49,7 @@
   <meta property="og:image:alt" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
-  <meta name="twitter:description" content="Dla małych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
+  <meta name="twitter:description" content="Dla lokalnych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
   <meta name="twitter:image" content="https://szopcode.pl/szopcode_og_v3.jpg">
   <meta name="twitter:image:alt" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta name="theme-color" content="#0b0f19">
@@ -130,6 +148,26 @@
     footer a { display: inline-block; padding: 10px 0; color: var(--cyjan); }
     [hidden] { display: none !important; }
 
+    /* v34: powiększanie zrzutów */
+    .powieksz { display: block; position: relative; cursor: zoom-in; }
+    .powieksz img { transition: transform .25s ease, filter .25s ease; }
+    .powieksz::after { content: "Powiększ"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(11, 15, 25, .88); color: var(--tekst); border: 1px solid var(--cyjan); border-radius: 999px; padding: 6px 14px; font-size: .85rem; font-weight: 700; white-space: nowrap; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+    .powieksz:hover img, .powieksz:focus-visible img { transform: scale(1.03); filter: brightness(.82); }
+    .powieksz:hover::after, .powieksz:focus-visible::after { opacity: 1; }
+    .powieksz:focus-visible { outline-offset: -4px; }
+    @media (hover: none) { .telefon figcaption::after { content: " · dotknij, aby powiększyć"; } }
+
+    .podglad { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0, 0, 0, .85); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s ease; cursor: zoom-out; overscroll-behavior: contain; }
+    .podglad[open] { display: flex; align-items: center; justify-content: center; }
+    .podglad::backdrop { background: transparent; }
+    .podglad.widoczny { opacity: 1; }
+    .podglad img { width: auto; height: auto; max-width: 90vw; max-height: 90vh; border-radius: 12px; cursor: default; transform: scale(.95); transition: transform .25s ease; }
+    .podglad.widoczny img { transform: none; }
+    .podglad button { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ramka); background: var(--panel); color: var(--tekst); font: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+    .podglad button:hover { border-color: var(--cyjan); color: var(--cyjan); }
+    html:has(.podglad[open]) { overflow: hidden; }
+    @media (max-width: 700px) and (orientation: portrait) { .podglad img { max-height: min(90vh, calc(100% - 128px)); } } /* miejsce na krzyżyk nad obrazem */
+
     @media (max-width: 700px) {
       section { padding: 48px 0; }
       .karta-realizacji { grid-template-columns: 1fr; padding: 22px 16px; }
@@ -148,7 +186,7 @@
     @media (max-width: 359px) {
       .logo-znak { display: none; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .powieksz img, .powieksz::after, .podglad, .podglad img { transition: none; } }
   </style>
 </head>
 <body>
@@ -269,11 +307,11 @@
           </article>
           <div class="telefony">
             <figure class="telefon">
-              <div class="ekran"><img src="realizacja_cukiernia2_v2.webp" width="400" height="798" loading="lazy" alt="Zrzut ekranu aplikacji: lista zamówień z kwotami i statusami (dane demo)"></div>
+              <div class="ekran"><a class="powieksz" href="realizacja_cukiernia2_v3.webp"><img src="realizacja_cukiernia2_v2.webp" width="400" height="798" loading="lazy" alt="Zrzut ekranu aplikacji: lista zamówień z kwotami i statusami (dane demo)"></a></div>
               <figcaption>Lista zamówień (dane demo)</figcaption>
             </figure>
             <figure class="telefon">
-              <div class="ekran"><img src="realizacja_cukiernia1_v2.webp" width="400" height="798" loading="lazy" alt="Zrzut ekranu aplikacji: kalkulator wyceny tortu z przeliczeniem składników (dane demo)"></div>
+              <div class="ekran"><a class="powieksz" href="realizacja_cukiernia1_v3.webp"><img src="realizacja_cukiernia1_v2.webp" width="400" height="798" loading="lazy" alt="Zrzut ekranu aplikacji: kalkulator wyceny tortu z przeliczeniem składników (dane demo)"></a></div>
               <figcaption>Kalkulator wyceny (dane demo)</figcaption>
             </figure>
           </div>
@@ -328,6 +366,11 @@
     <div class="kontener">© 2026 SzopCode. Strona bez śledzenia i zewnętrznych skryptów.<br>Kontakt: <a href="mailto:szopcode@gmail.com">szopcode@gmail.com</a></div>
   </footer>
 
+  <dialog class="podglad" id="podglad" aria-label="Powiększony zrzut ekranu">
+    <button type="button" aria-label="Zamknij powiększenie">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  </dialog>
+
   <script>
     var KONTAKT_EMAIL = "szopcode@gmail.com";
 
@@ -356,6 +399,36 @@
         location.href = "mailto:" + KONTAKT_EMAIL + "?subject=" + encodeURIComponent("Zapytanie: " + nazwaRodzaju) + "&body=" + encodeURIComponent(tresc);
         wynik.textContent = "Otwieram program pocztowy. Wiadomość dotrze dopiero, gdy ją wyślesz.";
       });
+    })();
+
+    // v34: powiększanie zrzutów w Realizacjach
+    (function () {
+      var okno = document.getElementById("podglad");
+      if (!okno.showModal) return; // stara przeglądarka: odnośnik otworzy sam obraz
+      var obraz = okno.querySelector("img"), czas;
+
+      document.querySelectorAll("a.powieksz").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return; // otwieranie w nowej karcie zostaje
+          e.preventDefault();
+          clearTimeout(czas);
+          obraz.src = a.href;
+          obraz.alt = a.querySelector("img").alt;
+          okno.showModal();
+          okno.offsetWidth; // wymusza przeliczenie stylów, żeby zadziałało płynne pojawienie
+          okno.classList.add("widoczny");
+        });
+      });
+
+      function zamknij() {
+        okno.classList.remove("widoczny");
+        clearTimeout(czas);
+        czas = setTimeout(function () { okno.close(); }, 250);
+      }
+      // kliknięcie w tło albo w krzyżyk; w sam obraz nic nie robi
+      okno.addEventListener("click", function (e) { if (e.target !== obraz) zamknij(); });
+      okno.addEventListener("cancel", function (e) { e.preventDefault(); zamknij(); }); // Escape
+      okno.addEventListener("close", function () { okno.classList.remove("widoczny"); });
     })();
   </script>
 </body>
