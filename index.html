@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  SzopCode - strona wizytówkowa, wersja 34
+  SzopCode - strona wizytówkowa, wersja 35
 
   Grafiki (w tym samym folderze co strona):
     szopcode_logo_v2.webp          logo
@@ -23,6 +23,7 @@
     v32: w metaopisach „lokalnych firm”.
     v33: uporządkowany ten komentarz (treść strony bez zmian).
     v34: powiększanie zrzutów w Realizacjach po kliknięciu (zamykanie: krzyżyk, tło, Escape).
+    v35: „Sieradz i okolice”, przycisk „Skopiuj adres”, dane firmy dla Google (JSON-LD), nowe zdanie w cenniku, szerszy nagłówek na komputerze, sekcja „Jak wygląda współpraca”, opinia klientki w Realizacjach.
 
   PRZED PUBLIKACJĄ:
   1. E-mail szopcode@gmail.com jest wpisany w sekcji Kontakt, w stopce i w KONTAKT_EMAIL. Strona nie podaje numeru telefonu (usunięty w v19).
@@ -34,27 +35,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm</title>
-  <meta name="description" content="Strony-wizytówki, skrypty i kalkulatory na miarę dla lokalnych firm. Stała cena ustalona przed startem, płacisz raz, bez abonamentów.">
+  <title>SzopCode Sieradz - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm</title>
+  <meta name="description" content="Strony-wizytówki, skrypty i kalkulatory na miarę dla lokalnych firm z Sieradza i okolic. Stała cena za całość ustalona przed startem, bez abonamentów.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="SzopCode">
-  <meta property="og:title" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
-  <meta property="og:description" content="Dla lokalnych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
+  <meta property="og:title" content="SzopCode Sieradz - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
+  <meta property="og:description" content="Dla lokalnych firm z Sieradza i okolic: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
   <meta property="og:url" content="https://szopcode.pl/">
   <meta property="og:image" content="https://szopcode.pl/szopcode_og_v3.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
+  <meta property="og:image:alt" content="SzopCode Sieradz - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
-  <meta name="twitter:description" content="Dla lokalnych firm: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
+  <meta name="twitter:title" content="SzopCode Sieradz - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
+  <meta name="twitter:description" content="Dla lokalnych firm z Sieradza i okolic: strony-wizytówki, skrypty i narzędzia na miarę. Stała cena, bez abonamentów.">
   <meta name="twitter:image" content="https://szopcode.pl/szopcode_og_v3.jpg">
-  <meta name="twitter:image:alt" content="SzopCode - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
+  <meta name="twitter:image:alt" content="SzopCode Sieradz - strony-wizytówki, skrypty i kalkulatory dla lokalnych firm">
   <meta name="theme-color" content="#0b0f19">
   <link rel="icon" type="image/png" sizes="64x64" href="szopcode_favicon_v2.png">
   <link rel="apple-touch-icon" sizes="180x180" href="szopcode_apple_touch_v2.png">
+  <link rel="canonical" href="https://szopcode.pl/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SzopCode",
+    "url": "https://szopcode.pl/",
+    "email": "szopcode@gmail.com",
+    "description": "Strony-wizytówki, skrypty i kalkulatory na miarę dla lokalnych firm.",
+    "image": "https://szopcode.pl/szopcode_og_v3.jpg",
+    "areaServed": "Sieradz i okolice",
+    "priceRange": "500 - 2400 zł"
+  }
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -120,8 +135,15 @@
     .zasady-ceny { color: var(--szary); margin: -12px 0 28px; max-width: 640px; }
     .cena { font-size: 1.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 10px; white-space: nowrap; }
     .karta p.cena { color: var(--tekst); }
+    .kroki { list-style: none; counter-reset: krok; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .kroki li { counter-increment: krok; background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 20px 16px; }
+    .kroki li::before { content: counter(krok); display: block; font-size: 1.8rem; font-weight: 800; line-height: 1.2; color: var(--pomarancz); margin-bottom: 8px; }
+    .kroki h3 { font-size: 1.05rem; }
+    .kroki p { color: var(--szary); }
     .karta-realizacji { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; background: var(--panel); border: 1px solid rgba(255, 152, 0, .5); border-radius: 14px; padding: 28px 24px; }
     .karta-realizacji .studium { background: none; border: 0; padding: 0; }
+    .opinia { margin-top: 22px; border-left: 3px solid var(--pomarancz); padding-left: 16px; }
+    .opinia figcaption { color: var(--szary); font-size: .85rem; margin-top: 8px; }
     .telefony { display: flex; justify-content: center; gap: 20px; }
     .telefon { margin: 0; flex: 1 1 0; max-width: 240px; min-width: 0; }
     .telefon .ekran { background: #0b0f17; border: 7px solid #1c2230; border-radius: 26px; box-shadow: 0 0 0 1px var(--linia), 0 14px 30px rgba(0, 0, 0, .45); overflow: hidden; position: relative; }
@@ -168,6 +190,8 @@
     html:has(.podglad[open]) { overflow: hidden; }
     @media (max-width: 700px) and (orientation: portrait) { .podglad img { max-height: min(90vh, calc(100% - 128px)); } } /* miejsce na krzyżyk nad obrazem */
 
+    @media (min-width: 901px) { .hero .dwie { grid-template-columns: 1.2fr .8fr; } }
+    @media (max-width: 900px) { .kroki { grid-template-columns: 1fr; } }
     @media (max-width: 700px) {
       section { padding: 48px 0; }
       .karta-realizacji { grid-template-columns: 1fr; padding: 22px 16px; }
@@ -213,6 +237,7 @@
     <section class="hero" id="start">
       <div class="kontener dwie">
         <div>
+          <span class="etykieta">Sieradz i okolice</span>
           <h1>Strona, która <span class="cyjan">przyprowadza klientów</span> i narzędzie, które <span class="pomarancz">zaoszczędzi Twój czas</span></h1>
           <div class="przyciski">
             <a class="przycisk glowny" href="#kontakt">Napisz, czego potrzebujesz</a>
@@ -255,7 +280,7 @@
     <section id="cennik">
       <div class="kontener">
         <h2>Stała cena, przejrzyste zasady</h2>
-        <p class="zasady-ceny">Płacisz raz. Stałą kwotę za całość ustalamy przed startem, w podanych niżej widełkach. Zero ukrytych kosztów, bez abonamentów.</p>
+        <p class="zasady-ceny">Jedna stała cena za całość, ustalona przed startem w podanych niżej widełkach. Zero ukrytych kosztów, bez abonamentów.</p>
         <div class="trzy">
           <article class="karta f1">
             <h3>Strona Wizytówka One-Page</h3>
@@ -293,6 +318,19 @@
       </div>
     </section>
 
+    <section id="wspolpraca">
+      <div class="kontener">
+        <h2>Jak wygląda współpraca</h2>
+        <ol class="kroki">
+          <li><h3>Piszesz, czego potrzebujesz</h3><p>Wystarczy kilka zdań. O resztę dopytam.</p></li>
+          <li><h3>Ustalamy zakres, termin i cenę</h3><p>Spisujemy to przed startem, więc wiesz, co dostaniesz, kiedy i za ile.</p></li>
+          <li><h3>Wpłacasz zaliczkę i zaczynam pracę</h3><p>Zaliczka to 30–50% ceny, resztę płacisz przy odbiorze.</p></li>
+          <li><h3>Sprawdzasz i zgłaszasz poprawki</h3><p>W cenie są 2 rundy poprawek, kolejne wyceniam osobno.</p></li>
+          <li><h3>Płacisz resztę i odbierasz gotową pracę</h3><p>Po zapłacie prawa autorskie przechodzą na Ciebie.</p></li>
+        </ol>
+      </div>
+    </section>
+
     <section id="realizacje">
       <div class="kontener">
         <h2>Realizacje</h2>
@@ -304,6 +342,10 @@
               <div><dt>Problem</dt><dd>Ręczne liczenie w zeszycie i na kalkulatorze, trudne przeliczanie na inne formy.</dd></div>
               <div><dt>Rozwiązanie</dt><dd>Lekka aplikacja w telefonie (PWA, instaluje się jak zwykła aplikacja): automatyczna lista zakupów i kalkulator marży.</dd></div>
             </dl>
+            <figure class="opinia">
+              <blockquote><p>„Bardzo polecam! Jestem bardzo zadowolona z aplikacji. Wszystko zrobione tak, jak chciałam. Super kontakt, dużo cierpliwości i naprawdę świetna robota☺️🥰”</p></blockquote>
+              <figcaption>Paulina, opinia z Google · <a href="https://share.google/fVhqBtfWS5rfTowq5" target="_blank" rel="noopener">zobacz w Google</a></figcaption>
+            </figure>
           </article>
           <div class="telefony">
             <figure class="telefon">
@@ -329,6 +371,7 @@
           <div class="bezposredni">
             <p class="bezposredni-tytul">Bezpośredni kontakt</p>
             <p><a class="przycisk glowny" id="mail" href="mailto:szopcode@gmail.com">✉ szopcode@gmail.com</a></p>
+            <p><button class="przycisk" type="button" id="kopiuj" hidden>Skopiuj adres</button> <span id="skopiowano" role="status"></span></p>
           </div>
         </div>
         <form id="formularz">
@@ -386,6 +429,16 @@
       document.querySelectorAll("a[data-wybor]").forEach(function (a) {
         a.addEventListener("click", function () { rodzaj.value = a.dataset.wybor; });
       });
+
+      var kopiuj = document.getElementById("kopiuj"), stan = document.getElementById("skopiowano");
+      if (KONTAKT_EMAIL && navigator.clipboard) {
+        kopiuj.hidden = false;
+        kopiuj.addEventListener("click", function () {
+          navigator.clipboard.writeText(KONTAKT_EMAIL).then(
+            function () { stan.textContent = "Skopiowano adres."; },
+            function () { stan.textContent = "Nie udało się skopiować. Zaznacz adres ręcznie."; });
+        });
+      }
 
       document.getElementById("wyslij").disabled = false;
       form.addEventListener("submit", function (e) {
