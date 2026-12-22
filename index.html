@@ -135,6 +135,7 @@
     .zasady-ceny { color: var(--szary); margin: -12px 0 28px; max-width: 640px; }
     .cena { font-size: 1.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 10px; white-space: nowrap; }
     .karta p.cena { color: var(--tekst); }
+    .karta p.dopisek { color: var(--pomarancz); font-weight: 700; margin: -6px 0 12px; }
     .kroki { list-style: none; counter-reset: krok; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
     .kroki li { counter-increment: krok; background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 20px 16px; }
     .kroki li::before { content: counter(krok); display: block; font-size: 1.8rem; font-weight: 800; line-height: 1.2; color: var(--pomarancz); margin-bottom: 8px; }
@@ -156,6 +157,11 @@
     .bezposredni { background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
     .bezposredni p { margin-bottom: 10px; }
     .bezposredni p:last-child { margin-bottom: 0; }
+    .adres { display: flex; gap: 10px; }
+    .adres .glowny { min-width: 0; overflow-wrap: anywhere; padding: 10px 14px; }
+    .adres .kopiuj { flex: none; gap: 8px; padding: 10px 14px; }
+    #skopiowano:empty { display: none; }
+    #skopiowano { margin: 8px 0 0; font-size: .9rem; }
     .bezposredni-tytul { color: var(--tekst); font-weight: 800; }
     .bezposredni-etykieta { font-weight: 700; color: var(--tekst); }
     form { background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 24px 22px; }
@@ -164,6 +170,8 @@
     textarea { min-height: 120px; resize: vertical; }
     .rodo { margin-top: 14px; color: var(--szary); font-size: .8rem; line-height: 1.5; }
     .rodo p + p { margin-top: 6px; }
+    .rodo summary { cursor: pointer; color: var(--cyjan); font-weight: 700; padding: 8px 0; }
+    .pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     #wynik { margin: 14px 0 0; color: #ffd9a1; }
 
     footer { padding: 32px 0 40px; color: var(--szary); font-size: .9rem; }
@@ -207,7 +215,16 @@
     @media (min-width: 701px) and (max-width: 900px) {
       .trzy { grid-template-columns: 1fr; }
     }
+    @media (max-width: 429px) {
+      .adres { gap: 8px; }
+      .adres .glowny { padding: 10px 8px; font-size: .88rem; }
+      .adres .kopiuj { gap: 6px; padding: 10px; font-size: .88rem; }
+    }
     @media (max-width: 359px) {
+      .bezposredni { padding: 16px 12px; }
+      .adres { gap: 8px; }
+      .adres .glowny { padding: 10px 6px; font-size: .8rem; }
+      .adres .kopiuj { gap: 5px; padding: 10px 8px; font-size: .85rem; }
       .logo-znak { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .powieksz img, .powieksz::after, .podglad, .podglad img { transition: none; } }
@@ -280,11 +297,12 @@
     <section id="cennik">
       <div class="kontener">
         <h2>Stała cena, przejrzyste zasady</h2>
-        <p class="zasady-ceny">Jedna stała cena za całość, ustalona przed startem w podanych niżej widełkach. Zero ukrytych kosztów, bez abonamentów.</p>
+        <p class="zasady-ceny">Jedna stała cena za całość, ustalona przed startem w podanych niżej widełkach. Zero ukrytych kosztów, bez abonamentów.<br>Domenę (adres strony) i hosting (miejsce na serwerze) opłacasz osobno.</p>
         <div class="trzy">
           <article class="karta f1">
             <h3>Strona Wizytówka One-Page</h3>
             <p class="cena">1&nbsp;000 – 1&nbsp;500&nbsp;zł</p>
+            <p class="dopisek">+ domena i hosting osobno</p>
             <p>Jedna przejrzysta strona dla lokalnej firmy: mechanika, hydraulika czy salonu.</p>
             <ul>
               <li>Wygodna na telefonie</li>
@@ -306,6 +324,7 @@
           <article class="karta f2">
             <h3>Kalkulator Webowy / Narzędzie na Miarę</h3>
             <p class="cena">1&nbsp;200 – 2&nbsp;400&nbsp;zł</p>
+            <p class="dopisek">+ domena i hosting osobno</p>
             <p>Prosta aplikacja w przeglądarce, dopasowana do Twoich wyliczeń.</p>
             <ul>
               <li>Na telefon i komputer</li>
@@ -314,7 +333,6 @@
             </ul>
           </article>
         </div>
-        <p class="uwaga">Domena i hosting są płatne osobno.</p>
       </div>
     </section>
 
@@ -370,16 +388,19 @@
           <p class="uwaga">Przy pisaniu kodu korzystam z narzędzi AI; każdy plik sprawdzam i odpowiadam za niego osobiście.</p>
           <div class="bezposredni">
             <p class="bezposredni-tytul">Bezpośredni kontakt</p>
-            <p><a class="przycisk glowny" id="mail" href="mailto:szopcode@gmail.com">✉ szopcode@gmail.com</a></p>
-            <p><button class="przycisk" type="button" id="kopiuj" hidden>Skopiuj adres</button> <span id="skopiowano" role="status"></span></p>
+            <div class="adres">
+              <a class="przycisk glowny" id="mail" href="mailto:szopcode@gmail.com">szopcode@gmail.com</a>
+              <button class="przycisk kopiuj" type="button" id="kopiuj" aria-label="Skopiuj adres e-mail" title="Skopiuj adres" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Kopiuj</button>
+            </div>
+            <p id="skopiowano" role="status"></p>
           </div>
         </div>
         <form id="formularz">
           <label>Imię lub nazwa firmy
-            <input name="imie" autocomplete="name" required>
+            <input name="imie" autocomplete="name" maxlength="120" required>
           </label>
           <label>Telefon lub e-mail do odpowiedzi
-            <input name="odpowiedz" required>
+            <input name="odpowiedz" maxlength="160" required>
           </label>
           <label>Potrzebuję
             <select name="rodzaj" id="rodzaj" required>
@@ -390,14 +411,22 @@
             </select>
           </label>
           <label>Kilka słów o tym, czego potrzebujesz
-            <textarea name="opis" required></textarea>
+            <textarea name="opis" maxlength="4000" required></textarea>
           </label>
-          <button class="przycisk glowny" type="submit" id="wyslij" disabled>Przygotuj wiadomość</button>
+          <div class="pulapka" aria-hidden="true">
+            <label>Zostaw to pole puste
+              <input name="pole_kontrolne" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+          <button class="przycisk glowny" type="submit" id="wyslij" disabled>Wyślij wiadomość</button>
           <p id="wynik" role="status"></p>
           <div class="rodo" id="rodo">
-            <p><strong>Informacja o przetwarzaniu danych osobowych (RODO).</strong> Administratorem Twoich danych jest SzopCode (kontakt: <a href="mailto:szopcode@gmail.com">szopcode@gmail.com</a>).</p>
-            <p>Dane z formularza (imię lub nazwa firmy, telefon lub e-mail, treść wiadomości) wykorzystam wyłącznie do odpowiedzi na Twoje zapytanie i ewentualnego przygotowania oferty. Podstawą jest art. 6 ust. 1 lit. b i f RODO (działania przed zawarciem umowy oraz prawnie uzasadniony interes, czyli obsługa zapytań). Formularz nie wysyła danych sam: otwiera Twój program pocztowy, a dane trafiają do mnie dopiero po wysłaniu przez Ciebie wiadomości.</p>
-            <p>Dane przechowuję tak długo, jak trwa obsługa zapytania, a jeśli dojdzie do współpracy, przez czas wymagany przepisami. Nie przekazuję ich innym podmiotom, poza dostawcą poczty e-mail, z której korzystam. Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, sprzeciwu oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale niezbędne do odpowiedzi.</p>
+            <p><strong>Informacja o przetwarzaniu danych osobowych (RODO).</strong> Administratorem Twoich danych jest Cezary Draganowski, SzopCode (kontakt: <a href="mailto:szopcode@gmail.com">szopcode@gmail.com</a>). Dane wykorzystam tylko do odpowiedzi na Twoje zapytanie.</p>
+            <details>
+              <summary>Czytaj więcej</summary>
+            <p>Dane z formularza (imię lub nazwa firmy, telefon lub e-mail, treść wiadomości) wykorzystam wyłącznie do odpowiedzi na Twoje zapytanie i ewentualnego przygotowania oferty. Podstawą jest art. 6 ust. 1 lit. b i f RODO (działania przed zawarciem umowy oraz prawnie uzasadniony interes, czyli obsługa zapytań). Po kliknięciu „Wyślij wiadomość” dane trafiają na moją skrzynkę e-mail za pośrednictwem usług Google (Apps Script i Gmail).</p>
+            <p>Jeśli nie dojdzie do współpracy, przechowuję dane przez 12 miesięcy od ostatniego kontaktu, a potem je usuwam. Jeśli dojdzie, przez czas jej trwania, a potem tak długo, jak wymagają tego przepisy. Nie przekazuję ich innym podmiotom, poza firmą Google, która obsługuje formularz i pocztę e-mail i może przetwarzać dane także poza Europejskim Obszarem Gospodarczym. Google LLC w USA uczestniczy w programie EU-US Data Privacy Framework, a tam, gdzie to potrzebne, stosuje standardowe klauzule umowne zatwierdzone przez Komisję Europejską (<a href="https://policies.google.com/privacy/frameworks?hl=pl" target="_blank" rel="noopener">szczegóły</a>). Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, sprzeciwu oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. Podanie danych jest dobrowolne, ale niezbędne do odpowiedzi.</p>
+            </details>
           </div>
           <noscript><p>Formularz wymaga włączonego JavaScriptu.</p></noscript>
         </form>
@@ -416,6 +445,7 @@
 
   <script>
     var KONTAKT_EMAIL = "szopcode@gmail.com";
+    var FORMULARZ_URL = "https://script.google.com/macros/s/AKfycbyGGE72a9X1OHvnTvLAuOs6uOMbWrDaXsQXGXZCzMiw-Sse8ASQtbFAbKJIFcHgCqqS/exec"; // adres skryptu Google (kończy się na /exec), patrz narzedzia/formularz/INSTRUKCJA.md
 
     (function () {
       var form = document.getElementById("formularz"), wynik = document.getElementById("wynik"), rodzaj = document.getElementById("rodzaj");
@@ -440,17 +470,29 @@
         });
       }
 
-      document.getElementById("wyslij").disabled = false;
+      var przycisk = document.getElementById("wyslij");
+      przycisk.disabled = false;
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        if (!KONTAKT_EMAIL) {
-          wynik.textContent = "Nie ma jeszcze adresu odbiorcy. Nic nie zostało wysłane.";
-          return;
-        }
         var d = new FormData(form), nazwaRodzaju = rodzaj.options[rodzaj.selectedIndex].text;
-        var tresc = "Imię / firma: " + d.get("imie") + "\nKontakt: " + d.get("odpowiedz") + "\nPotrzebuję: " + nazwaRodzaju + "\n\n" + d.get("opis");
-        location.href = "mailto:" + KONTAKT_EMAIL + "?subject=" + encodeURIComponent("Zapytanie: " + nazwaRodzaju) + "&body=" + encodeURIComponent(tresc);
-        wynik.textContent = "Otwieram program pocztowy. Wiadomość dotrze dopiero, gdy ją wyślesz.";
+        d.set("rodzaj", nazwaRodzaju);
+        var blad = "Nie udało się wysłać. Napisz proszę na " + KONTAKT_EMAIL + " (adres możesz skopiować przyciskiem w sekcji Kontakt).";
+        if (!FORMULARZ_URL) { wynik.textContent = blad; return; }
+
+        przycisk.disabled = true;
+        wynik.textContent = "Wysyłam…";
+        var przerwanie = new AbortController();
+        var limit = setTimeout(function () { przerwanie.abort(); }, 20000);
+        // URLSearchParams = „proste żądanie”, Apps Script nie obsługuje zapytań wstępnych CORS
+        fetch(FORMULARZ_URL, { method: "POST", body: new URLSearchParams(d), credentials: "omit", signal: przerwanie.signal })
+          .then(function (r) { return r.json(); })
+          .then(function (o) {
+            if (!o.ok) throw new Error("odrzucone");
+            form.reset();
+            wynik.textContent = "Dziękuję, wiadomość wysłana. Odpowiem na podany telefon lub e-mail.";
+          })
+          .catch(function () { wynik.textContent = blad; })
+          .then(function () { clearTimeout(limit); przycisk.disabled = false; });
       });
     })();
 
