@@ -24,6 +24,7 @@
     v33: uporządkowany ten komentarz (treść strony bez zmian).
     v34: powiększanie zrzutów w Realizacjach po kliknięciu (zamykanie: krzyżyk, tło, Escape).
     v35: „Sieradz i okolice”, przycisk „Skopiuj adres”, dane firmy dla Google (JSON-LD), nowe zdanie w cenniku, szerszy nagłówek na komputerze, sekcja „Jak wygląda współpraca”, opinia klientki w Realizacjach.
+    v37: przycisk „Wypróbuj demo” w Realizacjach (demo.html: przykładowy kalkulator wyceny malowania).
 
   PRZED PUBLIKACJĄ:
   1. E-mail szopcode@gmail.com jest wpisany w sekcji Kontakt, w stopce i w KONTAKT_EMAIL. Strona nie podaje numeru telefonu (usunięty w v19).
@@ -152,6 +153,8 @@
     .telefon figcaption { color: var(--szary); font-size: .85rem; text-align: center; margin-top: 10px; }
     .uwaga { color: var(--szary); font-size: .9rem; margin-top: 18px; }
 
+    .demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 22px; }
+    .demo p { color: var(--szary); flex: 1 1 280px; }
     .kontakt { align-items: start; }
     .kontakt p { color: var(--szary); margin-bottom: 18px; }
     .bezposredni { background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
@@ -207,7 +210,7 @@
       .telefon .ekran { border-width: 5px; border-radius: 20px; }
       .dwie, .trzy { grid-template-columns: 1fr; }
       nav li:not(:last-child) { display: none; }
-      .przyciski .przycisk { width: 100%; }
+      .przyciski .przycisk, .demo .przycisk { width: 100%; }
       .hero img { width: min(340px, 100%); margin: 0 auto; }
       header .kontener { padding-left: 14px; padding-right: 14px; gap: 10px; }
       nav a.przycisk { padding: 10px 14px; }
@@ -375,6 +378,10 @@
               <figcaption>Kalkulator wyceny (dane demo)</figcaption>
             </figure>
           </div>
+        </div>
+        <div class="demo">
+          <p>Sprawdź, jak działa prosty kalkulator: przykładowa wycena malowania pokoju (to nie jest zlecenie klienta).</p>
+          <a class="przycisk" href="demo.html">Wypróbuj demo</a>
         </div>
       </div>
     </section>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Demo: kalkulator wyceny malowania - SzopCode</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0f19; --panel:#111827; --linia:#1e293b; --ramka:#334155; --tekst:#f1f5f9; --szary:#a3b1c6; --cyjan:#00d2ff; --pomarancz:#ff9800; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--tekst); line-height: 1.5; }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 40px; }
+  .etykieta { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--tekst); }
+  .etykieta .szop { color: var(--cyjan); }
+  .etykieta .code { color: var(--pomarancz); }
+  .powrot { margin-bottom: 18px; }
+  .powrot a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 8px; background: var(--pomarancz); color: #1a1208; font-size: .9rem; font-weight: 700; text-decoration: none; }
+  .powrot a:hover { filter: brightness(1.1); }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.2; margin: 6px 0; }
+  .opis { color: var(--szary); margin-bottom: 20px; }
+  .uklad { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  form, .wynik { background: var(--panel); border: 1px solid var(--linia); border-radius: 14px; padding: 20px 18px; }
+  .wynik { border-color: rgba(255,152,0,.5); position: sticky; top: 16px; }
+  fieldset { border: 0; margin-bottom: 18px; }
+  legend { font-weight: 800; margin-bottom: 8px; }
+  .pola { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pola.dwa { grid-template-columns: repeat(2, 1fr); }
+  label { display: block; font-size: .9rem; color: var(--szary); }
+  input[type=text], select { width: 100%; margin-top: 4px; font: inherit; color: var(--tekst); background: var(--bg); border: 1px solid var(--ramka); border-radius: 10px; padding: 10px; min-height: 46px; }
+  input[aria-invalid=true] { border-color: #ff6b6b; }
+  .wybor { display: flex; gap: 10px; align-items: center; min-height: 40px; color: var(--tekst); font-size: 1rem; }
+  .wybor input { width: 20px; height: 20px; accent-color: var(--pomarancz); }
+  button { width: 100%; min-height: 48px; font: inherit; font-weight: 700; color: var(--tekst); background: transparent; border: 2px solid var(--ramka); border-radius: 10px; cursor: pointer; }
+  button:hover { border-color: var(--cyjan); }
+  :focus-visible { outline: 3px solid var(--pomarancz); outline-offset: 2px; }
+  .kwota { font-size: 2.4rem; font-weight: 800; color: var(--pomarancz); line-height: 1.2; margin: 4px 0 14px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--linia); }
+  dt { color: var(--szary); }
+  dd { font-weight: 700; text-align: right; }
+  .uwaga { color: var(--szary); font-size: .85rem; margin-top: 14px; }
+  #blad { color: #ff8f8f; font-weight: 700; }
+  #blad:empty { display: none; }
+  .pasek { display: none; }
+  @media (max-width: 700px) {
+    main { padding-bottom: 96px; }
+    .uklad { grid-template-columns: 1fr; }
+    .wynik { position: static; }
+    .pasek { display: flex; justify-content: space-between; align-items: center; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px; background: var(--panel); border-top: 2px solid var(--pomarancz); color: var(--tekst); text-decoration: none; }
+    .pasek.ukryty { visibility: hidden; }
+    .pasek strong { font-size: 1.5rem; color: var(--pomarancz); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="powrot"><a href="index.html#realizacje">Wróć na stronę SzopCode</a></p>
+  <span class="etykieta">Demo <span class="szop">Szop</span><span class="code">Code</span></span>
+  <h1>Ile kosztuje pomalowanie pokoju?</h1>
+  <p class="opis">Wpisz wymiary i zaznacz, co trzeba zrobić. Cena liczy się od razu.</p>
+
+  <div class="uklad">
+    <form id="formularz" novalidate>
+      <fieldset>
+        <legend>Wymiary pokoju (w metrach)</legend>
+        <div class="pola">
+          <label>Długość <input type="text" inputmode="decimal" id="dlugosc" value="4"></label>
+          <label>Szerokość <input type="text" inputmode="decimal" id="szerokosc" value="3,5"></label>
+          <label>Wysokość <input type="text" inputmode="decimal" id="wysokosc" value="2,6"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Otwory w ścianach (sztuk)</legend>
+        <div class="pola dwa">
+          <label>Drzwi <input type="text" inputmode="numeric" id="drzwi" value="1"></label>
+          <label>Okna <input type="text" inputmode="numeric" id="okna" value="1"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Zakres prac</legend>
+        <label class="wybor"><input type="checkbox" id="sufit" checked> Malowanie sufitu</label>
+        <label class="wybor"><input type="checkbox" id="gladz"> Gładź przed malowaniem</label>
+        <label class="wybor"><input type="checkbox" id="meble"> Przesuwanie i zabezpieczenie mebli</label>
+        <label>Rodzaj farby
+          <select id="farba">
+            <option value="12">Standardowa</option>
+            <option value="22" selected>Zmywalna</option>
+            <option value="35">Ceramiczna</option>
+          </select>
+        </label>
+      </fieldset>
+      <button type="reset">Zacznij od nowa</button>
+    </form>
+
+    <section class="wynik" id="wynik" aria-live="polite">
+      <p>Orientacyjna cena</p>
+      <p class="kwota" id="razem">–</p>
+      <p id="blad"></p>
+      <dl>
+        <div><dt>Do pomalowania</dt><dd id="powierzchnia"></dd></div>
+        <div><dt>Farba (2 warstwy)</dt><dd id="litry"></dd></div>
+        <div><dt>Robocizna</dt><dd id="robocizna"></dd></div>
+        <div><dt>Materiały</dt><dd id="materialy"></dd></div>
+      </dl>
+      <p class="uwaga">Przykład stworzony na potrzeby pokazu: ceny są zmyślone. W Twoim narzędziu będą Twoje stawki.</p>
+    </section>
+  </div>
+</main>
+<a class="pasek" href="#wynik"><span>Orientacyjna cena</span><strong id="razem2">–</strong></a>
+
+<script>
+  // Przykładowe stawki - do podmiany
+  const STAWKI = { malowanie: 18, gladz: 35, meble: 150, dodatki: 3, gladzMaterial: 8 };
+  const DRZWI_M2 = 1.8, OKNO_M2 = 2.1, WYDAJNOSC_M2_Z_LITRA = 10, WARSTWY = 2;
+
+  const $ = id => document.getElementById(id);
+  const zl = n => Math.round(n).toLocaleString('pl-PL') + ' zł';
+
+  function liczba(id, min, max, calkowita) {
+    const tekst = $(id).value.trim().replace(',', '.');
+    const n = Number(tekst);
+    const ok = tekst !== '' && n >= min && n <= max && (!calkowita || Number.isInteger(n));
+    $(id).setAttribute('aria-invalid', String(!ok));
+    return ok ? n : null;
+  }
+
+  function pokaz(razem, pow, litry, robocizna, materialy, blad) {
+    $('razem').textContent = $('razem2').textContent = razem;
+    $('powierzchnia').textContent = pow;
+    $('litry').textContent = litry;
+    $('robocizna').textContent = robocizna;
+    $('materialy').textContent = materialy;
+    $('blad').textContent = blad;
+  }
+
+  function przelicz() {
+    const d = liczba('dlugosc', 0.5, 30), s = liczba('szerokosc', 0.5, 30), w = liczba('wysokosc', 1.5, 6);
+    const drzwi = liczba('drzwi', 0, 10, true), okna = liczba('okna', 0, 10, true);
+    if ([d, s, w, drzwi, okna].includes(null)) {
+      return pokaz('–', '–', '–', '–', '–', 'Popraw pola zaznaczone na czerwono.');
+    }
+    const sciany = 2 * (d + s) * w - drzwi * DRZWI_M2 - okna * OKNO_M2;
+    if (sciany <= 0) return pokaz('–', '–', '–', '–', '–', 'Drzwi i okna zajmują więcej niż ściany.');
+
+    const pow = sciany + ($('sufit').checked ? d * s : 0);
+    const litry = Math.ceil(pow * WARSTWY / WYDAJNOSC_M2_Z_LITRA);
+    const gladz = $('gladz').checked;
+    const robocizna = pow * (STAWKI.malowanie + (gladz ? STAWKI.gladz : 0)) + ($('meble').checked ? STAWKI.meble : 0);
+    const materialy = litry * Number($('farba').value) + pow * (STAWKI.dodatki + (gladz ? STAWKI.gladzMaterial : 0));
+
+    // Suma z zaokrąglonych pozycji, żeby zgadzała się z tym, co widać
+    pokaz(zl(Math.round(robocizna) + Math.round(materialy)),
+      pow.toLocaleString('pl-PL', { maximumFractionDigits: 1 }) + ' m²',
+      litry + ' l', zl(robocizna), zl(materialy), '');
+  }
+
+  $('formularz').addEventListener('input', przelicz);
+  $('formularz').addEventListener('change', przelicz);
+  $('formularz').addEventListener('submit', e => e.preventDefault());
+  $('formularz').addEventListener('reset', () => setTimeout(przelicz));
+  przelicz();
+
+  // Na telefonie chowamy dolny pasek, gdy kwota w ramce z wynikiem jest już na ekranie
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([wpis]) => {
+      document.querySelector('.pasek').classList.toggle('ukryty', wpis.isIntersecting);
+    }).observe($('razem'));
+  }
+</script>
+</body>
+</html>
